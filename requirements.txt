@@ -1,0 +1,12 @@
+transformers>=4.44
+torch
+librosa
+soundfile          # writing wav clips
+jiwer>=3.0         # word error rate + alignments
+pandas
+numpy
+matplotlib
+wordfreq           # heuristic language lookup for hypothesis words (optional step)
+tqdm
+pytest
+nbstripout

@@ -1,0 +1,4 @@
+condition,n_utterances,overlap,hallucination,hit_token_cap,mixed_utterances,mixed_but_hyp_one_language,hyp_has_digits
+auto,5784,2123,308,31,617,415,191
+en,5784,2123,305,31,617,521,176
+es,5784,2123,237,85,617,349,193

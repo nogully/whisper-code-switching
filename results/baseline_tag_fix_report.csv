@@ -1,0 +1,10 @@
+what,lang,n_words,n_were_switch_adjacent,n_after_fix
+flagged: eng function word tagged spa,spa,1,1.0,
+flagged: letter,eng,108,37.0,
+flagged: letter,spa,5,2.0,
+flagged: name,eng,86,13.0,
+flagged: name,spa,27,3.0,
+flagged: spa function word tagged eng,eng,4,4.0,
+switch-adjacent words,eng,804,,749.0
+switch-adjacent words,spa,821,,782.0
+mixed utterances,,617,,598.0

@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Data and cached outputs live on Drive, never in git (see README, "Ethics and license")
+data/
+cache/
+*.wav
+*.mp3
+*.cha

@@ -1,0 +1,19 @@
+condition,lang,position,confusion,correct,deletion,sub_unknown,within_sub
+auto,eng,other in mixed,150,1298,304,127,156
+auto,eng,"other, single-language",156,10067,1378,529,1958
+auto,eng,switch-adjacent,115,350,162,97,80
+auto,spa,other in mixed,375,1204,529,217,237
+auto,spa,"other, single-language",980,6511,2190,1613,1960
+auto,spa,switch-adjacent,211,253,197,90,70
+en,eng,other in mixed,3,1489,237,60,246
+en,eng,"other, single-language",4,10295,1298,278,2213
+en,eng,switch-adjacent,4,437,135,47,181
+en,spa,other in mixed,1536,138,716,150,22
+en,spa,"other, single-language",8770,701,2836,834,113
+en,spa,switch-adjacent,448,48,262,57,6
+es,eng,other in mixed,984,213,613,201,24
+es,eng,"other, single-language",7554,1588,3273,1463,210
+es,eng,switch-adjacent,335,124,212,100,33
+es,spa,other in mixed,30,1575,400,146,411
+es,spa,"other, single-language",37,7251,2330,710,2926
+es,spa,switch-adjacent,18,436,134,54,179

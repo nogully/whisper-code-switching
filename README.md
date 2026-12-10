@@ -152,7 +152,7 @@ Spanish difference doesn't hold up after the tag fix.
 **4. Teacher-forced surprisal: the first half confirmed, the second not.**
 Given the correct transcript, the decoder finds the first word after a switch
 far more surprising than the last word before it: +2.48 nats [1.95, 3.01] for
-English and +2.67 [2.14, 3.28] for Spanish, about 12 times less likely. This
+English and +2.67 [2.14, 3.28] for Spanish, about 12-14 times less likely. This
 holds when the word's language matches the prefix token (+2.00 and +1.67), so
 it isn't just the up-front token. The second prediction, that the audio helps
 *less* after a switch (smaller Δ), failed: Δ is *larger* after a switch
@@ -290,7 +290,7 @@ Whisper's output.
   to follow the TalkBank Code of Ethics and to acknowledge the corpus (see
   [References](#references)). Its terms don't allow training a large
   language model on it unless all of that model's training data is public.
-  **We train nothing**: Whisper is used zero-shot.
+  **We train nothing**: Whisper is used zero-shot. We did not train, fine-tune or modify any model with the corpus; BangorTalk's local-device condition applies to fine-tuning, which this project does not do.
 - **This repository holds no corpus content**: no audio, no transcripts, and
   no Whisper transcripts of the corpus audio. `results/` holds only counts,
   rates and confidence intervals; the tests use made-up sentences; notebook

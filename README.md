@@ -1,7 +1,6 @@
 # Where Whisper stumbles on code-switched speech
 
 **Course project, CSCI 4922/5922 (Neural Networks and Deep Learning), Fall 2026.**
-Nora and Echo.
 
 Whisper's decoder starts every utterance with a single language token, and it
 predicts each word from the audio *and* from the words it has already written.
@@ -23,13 +22,9 @@ two languages, and 1,625 words sit right next to a switch.
 
 ## Checking this work
 
-There are three levels; each takes more time than the one before.
+There are three levels; each takes more time than the one before. Two things make this simpler than usual:
 
-Two things make this simpler than usual. **Nothing is trained**, so there
-are no weights to produce or download beyond whisper-small itself (fetched
-automatically, about 1 GB). And **the corpus isn't included** in this
-repository: it's a free download, and to respect the recorded speakers we
-don't republish their audio or transcripts (see
+**Nothing is trained**, so there are no weights to produce or download beyond whisper-small itself (fetched automatically, about 1 GB). And **the corpus isn't included** in this repository: it's a free download, and to respect the recorded speakers we don't republish their audio or transcripts (see
 [Ethics and license](#ethics-and-license)). Notebook 00 downloads it for you.
 
 ### 1. Run the tests (no corpus, no GPU; the tests take seconds)
@@ -314,10 +309,7 @@ Whisper's output.
 
 Claude Code (Anthropic) wrote most of the code in `src/`, the unit tests and
 the notebook cells, from a written plan of the hypotheses, methods and
-scope. We reviewed and ran everything, checked the outputs (including
-listening to clips), and made the analysis decisions. A separate Claude
-session reviewed our results for overclaiming, and Gemini helped draft the
-paper's LaTeX.
+scope. We reviewed, iterated on, and ran everything cell-by-cell, checked the outputs (including listening to clips), and made the analysis decisions. We had Claude produce this public repo version in order to not post corpus content. 
 
 ## References
 

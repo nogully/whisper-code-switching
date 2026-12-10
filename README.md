@@ -288,9 +288,8 @@ Whisper's output.
 - **The corpus** is the Bangor Miami corpus, free to download from
   [BangorTalk](https://bangortalk.org.uk/) under GPLv3. BangorTalk asks users
   to follow the TalkBank Code of Ethics and to acknowledge the corpus (see
-  [References](#references)). Its terms don't allow training a large
-  language model on it unless all of that model's training data is public.
-  **We train nothing**: Whisper is used zero-shot. We did not train, fine-tune or modify any model with the corpus; BangorTalk's local-device condition applies to fine-tuning, which this project does not do.
+  [References](#references)). 
+- **We train nothing**: Whisper is used zero-shot. Its terms don't allow training a large language model on it unless all of that model's training data is public. We did not train, fine-tune or modify any model with the corpus. BangorTalk's local-device condition applies to fine-tuning, which this project does not do.
 - **This repository holds no corpus content**: no audio, no transcripts, and
   no Whisper transcripts of the corpus audio. `results/` holds only counts,
   rates and confidence intervals; the tests use made-up sentences; notebook

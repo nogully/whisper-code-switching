@@ -9,3 +9,6 @@ cache/
 *.wav
 *.mp3
 *.cha
+
+# Coding agent permissions
+.claude/

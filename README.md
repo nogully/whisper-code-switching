@@ -1,11 +1,8 @@
 # Where Whisper stumbles on code-switched speech
 
-**Course project, CSCI 4922/5922 (Neural Networks and Deep Learning), Fall 2026.**
+**Course project, CSCI 4922/5922 (Neural Networks and Deep Learning), Fall 2026**
 
-Whisper's decoder starts every utterance with a single language token, and it
-predicts each word from the audio *and* from the words it has already written.
-We asked whether that makes it fail where bilingual speakers switch languages
-mid-sentence, and whether the failure comes from committing to one language.
+Our question: do Whisper's errors really pile up at switch points, and if so, is it because of how its decoder commits to one language?
 
 We ran `openai/whisper-small` zero-shot (nothing trained) on five
 Spanish–English conversations from the Bangor Miami corpus: 5,784 utterances
@@ -62,7 +59,7 @@ hold only counts, rates and confidence intervals, with no corpus text.
 | `surprisal_summary_by_prefix.csv` | the same, split by whether the word's language matches the prefix token |
 | `surprisal_robustness.csv` | after − before under four alternative explanations |
 
-Figures are in [`results/figures/`](results/figures/) (PDF and PNG, readable in
+Figures for our PDF submission are in [`results/figures/`](results/figures/) (PDF and PNG, readable in
 black and white). `results/slide_charts/` has the presentation charts and the
 script that draws them.
 
@@ -123,8 +120,7 @@ The hypothesis and its four tests were written down before any results were
 seen. Rates are (substitutions + deletions) / words; brackets are 95%
 bootstrap confidence intervals over utterances.
 
-**1. Words next to a switch are harder: supported.** Under auto-detect,
-compared with non-switch words *from the same mixed utterances*:
+**1. Words next to a code switch point would have higher WER (word error rates) than words of the same language in the same utterance** 
 
 | | at a switch | same utterances, not at a switch | gap |
 |---|---|---|---|
@@ -136,26 +132,20 @@ frequent words, and after fixing likely tagging errors. At switch points
 Whisper is about twice as likely to write the word in the *other* language
 (English 14% vs 7%; Spanish 26% vs 15%; a heuristic, word-frequency label).
 
-**2. Does forcing the wrong language token widen the gap? Couldn't test.**
-Under the wrong token Whisper translates, so 85–95% of those words are wrong
+**2. Forcing the wrong language token during a code-switched sample would also contribute to a higher WER** Under the wrong token Whisper translates, so 85–95% of those words are wrong
 whether or not they're at a switch, and the gap has no room to grow (a
 ceiling). Forcing the *right* token helps every English word in a mixed
 utterance about equally; for Spanish it partly shrinks the switch gap
 (+16 → +8 points [4, 12]).
 
-**3. Is the word after a switch worse than the word before it? Partly.**
-Under auto-detect there's no reliable difference (English +7 points [−1, 15],
-Spanish −4 [−10, 2]). With the right token forced, English words after a
-switch are worse: +12 points [5, 20], +10 [3, 17] after the tag fix. The
-Spanish difference doesn't hold up after the tag fix.
-
-**4. Teacher-forced surprisal: the first half confirmed, the second not.**
-Given the correct transcript, the decoder finds the first word after a switch
+**3. Given the correct transcript (teacher-forcing), the decoder should find the word after a switch more surprising than the words before it**
+With teacher forcing, the decoder finds the first word after a switch
 far more surprising than the last word before it: +2.48 nats [1.95, 3.01] for
 English and +2.67 [2.14, 3.28] for Spanish, about 12-14 times less likely. This
 holds when the word's language matches the prefix token (+2.00 and +1.67), so
-it isn't just the up-front token. The second prediction, that the audio helps
-*less* after a switch (smaller Δ), failed: Δ is *larger* after a switch
+it isn't just the up-front token. 
+
+**4. Replacing the real audio with shuffled audio will help less after a switch-point: failed** Δ is *larger* after a switch
 (English +0.97 nats [0.27, 1.68], Spanish +1.23 [0.64, 1.80]).
 
 **Exploratory, not predicted: auto-detect favours English on short clips.**
@@ -195,7 +185,7 @@ One test hit a ceiling, and one prediction failed.
   switches. Computed after dropping words that normalize to nothing (so a
   removed filler can't create a switch) and before splitting multiword names
   (both halves of `Old_Navy` get the same flag).
-- **Majority language** = the language with more words; ties go to English.
+- **Majority language** = the language with more words.
 - **Overlap** = sharing at least 500 ms with another utterance (smaller
   overlaps are time-mark jitter). 2,123 utterances (37%) overlap; they're
   kept and checked separately.
@@ -306,16 +296,13 @@ Whisper's output.
 
 ## AI use
 
-Claude Code (Anthropic) wrote most of the code in `src/`, the unit tests and
+Use of generative AI for coding this project was encouraged. Claude Code (Anthropic) wrote most of the code in `src/`, the unit tests and
 the notebook cells, from a written plan of the hypotheses, methods and
-scope. We reviewed, iterated on, and ran everything cell-by-cell, checked the outputs (including listening to clips), and made the analysis decisions. We had Claude produce this public repo version in order to not post corpus content. 
+scope. We reviewed, iterated on, and ran everything cell-by-cell, checked the outputs (including listening to clips), and made the analysis decisions. We had Clode produce this public repo version in order to not post corpus content, and we edited the README. 
 
 ## References
 
-- **Corpus:** M. Deuchar, P. Davies, J. R. Herring, M. C. Parafita Couto and
-  D. Carter, "Building bilingual corpora," in E. M. Thomas and I. Mennen
-  (Eds.), *Advances in the Study of Bilingualism*, Multilingual Matters, 2014,
-  pp. 93–110. Bangor Miami corpus, [bangortalk.org.uk](https://bangortalk.org.uk/).
-- **Whisper:** A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey and
-  I. Sutskever, "Robust speech recognition via large-scale weak supervision,"
-  ICML 2023.
+- **Corpus:** Deuchar, M., & Parafita Couto, M. (2011). The Bangor Miami Corpus. TalkBank. https://talkbank.org/biling/access/Bangor/Miami.html doi:10.21415/T5J01D 
+
+- **Whisper:**  Radford, A., Kim, J. W., Xu, T., Brockman, G., McLeavey, C., & Sutskever, I. (2023). Robust speech recognition via large-scale weak supervision. In A. Krause, E. Brunskill, K. Cho, B. Engelhardt, S. Sabato, & J. Scarlett (Eds.), *Proceedings of the 40th International Conference on Machine Learning* (Vol. 202, pp. 28492–28518). PMLR. https://proceedings.mlr.press/v202/radford23a.html
+

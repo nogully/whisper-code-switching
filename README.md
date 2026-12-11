@@ -10,7 +10,7 @@ and 34,638 words, each word tagged with its language. 617 utterances mix the
 two languages, and 1,625 words sit right next to a switch.
 
 **Contents:** [Checking this work](#checking-this-work) ·
-[Repository layout](#repository-layout) · [Results](#results) ·
+[Repository layout](#repository-layout) · [Results summary](#results) ·
 [Key decisions](#key-decisions) · [Limitations](#limitations) ·
 [Ethics and license](#ethics-and-license) · [AI use](#ai-use) ·
 [References](#references)
@@ -114,55 +114,35 @@ requirements.txt
 
 ---
 
-## Results
+## Results summary
 
-The hypothesis and its four tests were written down before any results were
-seen. Rates are (substitutions + deletions) / words; brackets are 95%
+Word Error Rate (WER) = (substitutions + deletions + insertions) / words; brackets are 95%
 bootstrap confidence intervals over utterances.
 
-**1. Words next to a code switch point would have higher WER (word error rates) than words of the same language in the same utterance** 
+**1. Supported: Words next to a code switch point would have higher WER than words of the same language in the same utterance**   Errors were +20.3 points higher for English-language words and +16.2 points for Spanish ones.  The gap holds without overlapping speech, within both frequent and less
+frequent words, and after fixing likely tagging errors. 
 
-| | at a switch | same utterances, not at a switch | gap |
-|---|---|---|---|
-| English words | 56% | 36% | +20 points [15, 25] |
-| Spanish words | 69% | 53% | +16 points [12, 20] |
-
-The gap holds without overlapping speech, within both frequent and less
-frequent words, and after fixing likely tagging errors. At switch points
-Whisper is about twice as likely to write the word in the *other* language
-(English 14% vs 7%; Spanish 26% vs 15%; a heuristic, word-frequency label).
-
-**2. Forcing the wrong language token during a code-switched sample would also contribute to a higher WER** Under the wrong token Whisper translates, so 85–95% of those words are wrong
-whether or not they're at a switch, and the gap has no room to grow (a
-ceiling). Forcing the *right* token helps every English word in a mixed
+**2. Untestable: Forcing the wrong language token during a code-switched sample would also contribute to a higher WER** Under the wrong token Whisper translates, so 85–95% of those words are wrong
+whether or not they're at a switch, and we hit a
+ceiling. Forcing the *right* token helps every English word in a mixed
 utterance about equally; for Spanish it partly shrinks the switch gap
 (+16 → +8 points [4, 12]).
 
-**3. Given the correct transcript (teacher-forcing), the decoder should find the word after a switch more surprising than the words before it**
+**Exploratory, not predicted: auto-detect favours English on short clips.** The two groups have nearly the same length distribution. On the shortest
+clips, Spanish speech was labelled English 47% of the time.
+
+**3. Supported: Given the correct transcript (teacher-forcing), the decoder should find the word after a switch more surprising than the words before it**
 With teacher forcing, the decoder finds the first word after a switch
 far more surprising than the last word before it: +2.48 nats [1.95, 3.01] for
 English and +2.67 [2.14, 3.28] for Spanish, about 12-14 times less likely. This
-holds when the word's language matches the prefix token (+2.00 and +1.67), so
-it isn't just the up-front token. 
+holds when the word's language matches the prefix token (+2.00 and +1.67). 
 
-**4. Replacing the real audio with shuffled audio will help less after a switch-point: failed** Δ is *larger* after a switch
+**4. Failed: Replacing the real audio with shuffled audio will help less after a switch-point: failed** Δ is *larger* after a switch
 (English +0.97 nats [0.27, 1.68], Spanish +1.23 [0.64, 1.80]).
 
-**Exploratory, not predicted: auto-detect favours English on short clips.**
-How often auto-detect picked the utterance's majority language:
 
-| Clip length | English-majority | Spanish-majority |
-|---|---|---|
-| 0–1 s | 86% (n=701) | 23% (n=609) |
-| 1–2 s | 90% (n=1,208) | 56% (n=1,102) |
-| 2–5 s | 92% (n=943) | 78% (n=947) |
-| 5–10 s | 92% (n=128) | 84% (n=132) |
-
-The two groups have nearly the same length distribution. On the shortest
-clips, Spanish speech was labelled English 47% of the time.
-
-**Verdict: partial support.** Errors concentrate at switch points, and the
-surprisal results point to the decoder's own history resisting the switch.
+**Conclusion: partial support.** Errors concentrate at switch points, and the
+surprisal results support the idea of the decoder's own history resisting the switch.
 One test hit a ceiling, and one prediction failed.
 
 ---

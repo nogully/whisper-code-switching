@@ -1,4 +1,4 @@
-# Where Whisper stumbles on code-switched speech
+# Where Whisper Stumbles on Code-switched Speech
 
 **Course project, CSCI 4922/5922 (Neural Networks and Deep Learning), Fall 2026**
 
@@ -10,8 +10,7 @@ and 34,638 words, each word tagged with its language. 617 utterances mix the
 two languages, and 1,625 words sit right next to a switch.
 
 **Contents:** [Checking this work](#checking-this-work) ·
-[Repository layout](#repository-layout) · [Results summary](#results) ·
-[Key decisions](#key-decisions) · [Limitations](#limitations) ·
+[Repository layout](#repository-layout) · [Documentation](#documentation) ·
 [Ethics and license](#ethics-and-license) · [AI use](#ai-use) ·
 [References](#references)
 
@@ -40,7 +39,7 @@ the 74; the 10 surprisal tests need `torch` and skip themselves without it.
 ### 2. Look at the results (nothing to run)
 
 Every number in the paper comes from a CSV in [`results/`](results/). They
-hold only counts, rates and confidence intervals, with no corpus text.
+hold only counts, rates and confidence intervals, with no corpus text, per the usage terms.
 
 | File | What it holds |
 |---|---|
@@ -60,8 +59,7 @@ hold only counts, rates and confidence intervals, with no corpus text.
 | `surprisal_robustness.csv` | after − before under four alternative explanations |
 
 Figures for our PDF submission are in [`results/figures/`](results/figures/) (PDF and PNG, readable in
-black and white). `results/slide_charts/` has the presentation charts and the
-script that draws them.
+black and white). `results/slide_charts/` has the presentation charts and the script that draws them.
 
 ### 3. Rerun everything in Google Colab
 
@@ -114,40 +112,7 @@ requirements.txt
 
 ---
 
-## Results summary
-
-Word Error Rate (WER) = (substitutions + deletions + insertions) / words; brackets are 95%
-bootstrap confidence intervals over utterances.
-
-**1. Supported: Words next to a code switch point would have higher WER than words of the same language in the same utterance**   Errors were +20.3 points higher for English-language words and +16.2 points for Spanish ones.  The gap holds without overlapping speech, within both frequent and less
-frequent words, and after fixing likely tagging errors. 
-
-**2. Untestable: Forcing the wrong language token during a code-switched sample would also contribute to a higher WER** Under the wrong token Whisper translates, so 85–95% of those words are wrong
-whether or not they're at a switch, and we hit a
-ceiling. Forcing the *right* token helps every English word in a mixed
-utterance about equally; for Spanish it partly shrinks the switch gap
-(+16 → +8 points [4, 12]).
-
-**Exploratory, not predicted: auto-detect favours English on short clips.** The two groups have nearly the same length distribution. On the shortest
-clips, Spanish speech was labelled English 47% of the time.
-
-**3. Supported: Given the correct transcript (teacher-forcing), the decoder should find the word after a switch more surprising than the words before it**
-With teacher forcing, the decoder finds the first word after a switch
-far more surprising than the last word before it: +2.48 nats [1.95, 3.01] for
-English and +2.67 [2.14, 3.28] for Spanish, about 12-14 times less likely. This
-holds when the word's language matches the prefix token (+2.00 and +1.67). 
-
-**4. Failed: Replacing the real audio with shuffled audio will help less after a switch-point: failed** Δ is *larger* after a switch
-(English +0.97 nats [0.27, 1.68], Spanish +1.23 [0.64, 1.80]).
-
-
-**Conclusion: partial support.** Errors concentrate at switch points, and the
-surprisal results support the idea of the decoder's own history resisting the switch.
-One test hit a ceiling, and one prediction failed.
-
----
-
-## Key decisions
+## Documentation
 
 **Data**
 - **Five recordings** (`sastre1`, `sastre3`, `sastre9`, `zeledon8`,
@@ -193,7 +158,7 @@ Whisper's output.
 - **Numbers aren't normalized**: Whisper's `20` vs the transcript's `twenty`
   counts as an error (about 3% of utterances have digits).
 
-**Whisper** ([`src/transcribe.py`](src/transcribe.py))
+**Transcription** ([`src/transcribe.py`](src/transcribe.py))
 - `openai/whisper-small`, Hugging Face `transformers`, greedy decoding,
   at most 225 new tokens, batches of 16.
 - Three conditions: **auto-detect**, **forced `<|en|>`**, **forced `<|es|>`**.
@@ -238,28 +203,13 @@ Whisper's output.
   only utterance-final punctuation; we didn't test that explanation another
   way.
 
-## Limitations
-
-- Five conversations from one community, and one model size: the results
-  are about Miami Spanish–English conversational speech and whisper-small.
-- Language tags are automatic. About 6% of switch-adjacent words (94 of
-  1,625) sit next to switches likely created by tagging errors; fixing them
-  leaves the main gaps essentially unchanged.
-- References are lowercase with no punctuation, unlike Whisper's training
-  text, so all surprisal values are inflated. The comparisons are relative,
-  which matters less.
-- Shuffled audio is an imperfect stand-in for "no audio": it's real speech,
-  just the wrong speech.
-- Many comparisons: a few intervals barely clear zero, so we lean on the
-  large effects.
-
-## Ethics and license
+  ## Ethics and license
 
 - **The corpus** is the Bangor Miami corpus, free to download from
   [BangorTalk](https://bangortalk.org.uk/) under GPLv3. BangorTalk asks users
   to follow the TalkBank Code of Ethics and to acknowledge the corpus (see
   [References](#references)). 
-- **We train nothing**: Whisper is used zero-shot. Its terms don't allow training a large language model on it unless all of that model's training data is public. We did not train, fine-tune or modify any model with the corpus. BangorTalk's local-device condition applies to fine-tuning, which this project does not do.
+- **We train nothing**: Whisper is used zero-shot. Its terms don't allow training a large language model on it unless all of that model's training data is public. We did not train, fine-tune or modify any model with the corpus.
 - **This repository holds no corpus content**: no audio, no transcripts, and
   no Whisper transcripts of the corpus audio. `results/` holds only counts,
   rates and confidence intervals; the tests use made-up sentences; notebook
@@ -270,15 +220,13 @@ Whisper's output.
 - This public repository was created fresh from the final state of our
   private working repository, whose early history contained a few corpus
   fragments.
-- The language-detection result matters for fairness: short Spanish turns
-  are often labelled English, so off-the-shelf transcription can quietly fail
-  Spanish speakers.
+  
 
 ## AI use
 
-Use of generative AI for coding this project was encouraged. Claude Code (Anthropic) wrote most of the code in `src/`, the unit tests and
-the notebook cells, from a written plan of the hypotheses, methods and
-scope. We reviewed, iterated on, and ran everything cell-by-cell, checked the outputs (including listening to clips), and made the analysis decisions. We had Clode produce this public repo version in order to not post corpus content, and we edited the README. 
+Use of generative AI tools for this project was encouraged. Anthropic's Claude Code wrote most of the code in our repository (data processing, the unit tests, the notebook cells and the charts) from a written plan of our hypotheses and methods. We reviewed, iterated on and ran everything cell by cell on Colab, checked the outputs (including listening to clips), and made the analysis decisions. 
+
+In using Whisper and Claude, we acknowledge that these tools were trained on media from the web, much of it gathered without the explicit consent of the people who produced it.
 
 ## References
 

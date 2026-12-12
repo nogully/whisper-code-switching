@@ -203,7 +203,9 @@ Whisper's output.
   only utterance-final punctuation; we didn't test that explanation another
   way.
 
-  ## Ethics and license
+---
+
+## Ethics and license
 
 - **The corpus** is the Bangor Miami corpus, free to download from
   [BangorTalk](https://bangortalk.org.uk/) under GPLv3. BangorTalk asks users
